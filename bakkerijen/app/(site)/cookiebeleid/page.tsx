@@ -4,7 +4,10 @@ import LegalPage from "@/components/LegalPage";
 import { getContent } from "@/lib/cms";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: `Cookiebeleid | ${site.name}` };
+export const metadata: Metadata = {
+  title: `Cookiebeleid | ${site.name}`,
+  description: `Welke cookies de website van ${site.name} gebruikt, waarvoor, en hoe u uw keuze op elk moment wijzigt.`,
+};
 
 export default async function Cookiebeleid() {
   const c = await getContent();

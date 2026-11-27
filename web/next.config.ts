@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   // Oude adressen van de WordPress-site, zodat bladwijzers en zoekresultaten blijven werken.
   async redirects() {
     return [
+      // "/" en "/index" zijn dezelfde pagina; zoekmachines mogen alleen "/" zien.
+      { source: "/index", destination: "/", permanent: true },
       { source: "/category/:path*", destination: "/", permanent: true },
       { source: "/feed", destination: "/", permanent: true },
       { source: "/wp-content/uploads/:path*", destination: "/ZAS", permanent: true },

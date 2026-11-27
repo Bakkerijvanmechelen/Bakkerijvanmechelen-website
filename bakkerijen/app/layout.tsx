@@ -14,6 +14,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   title: site.metaTitle,
   description: site.metaDescription,
+  openGraph: {
+    type: "website",
+    locale: "nl_BE",
+    siteName: site.name,
+    title: site.metaTitle,
+    description: site.metaDescription,
+    images: site.blocks.flatMap((b) => (b.type === "hero" ? [b.image] : [])).slice(0, 1),
+  },
   icons: site.logo ? { icon: site.logo.src } : undefined,
   // Niet vindbaar voor Google zolang de site niet live staat (zie next.config.ts).
   robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },

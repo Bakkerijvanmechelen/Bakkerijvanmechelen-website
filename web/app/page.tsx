@@ -1,19 +1,41 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
 import Rich from "@/components/Rich";
 import { companyFrom, getContent } from "@/lib/cms";
 import { productCount, quoteCount, serviceCount } from "@/lib/cms-schema";
+import { SITE_URL } from "@/lib/site-url";
+
+// De homepage is "/": zonder deze regel zou de canonical naar "/index" wijzen.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
 export default async function Home() {
   const c = await getContent();
   const company = companyFrom(c);
+  const pc = company.city.match(/^(\d{4})\s+(.+)$/);
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "@id": `${SITE_URL}/#bakkerij`,
+    name: "Bakkerij Van Mechelen",
+    legalName: company.legalName,
+    url: SITE_URL,
+    image: new URL(c["home.hero.image"], SITE_URL).toString(),
+    logo: `${SITE_URL}/images/Logo-Bakkerij-Van-Mechelen-wit.png`,
+    telephone: company.phone,
+    vatID: company.vat,
+    address: { "@type": "PostalAddress", streetAddress: company.street, postalCode: pc?.[1], addressLocality: pc?.[2] ?? company.city, addressCountry: "BE" },
+    sameAs: [company.facebook, company.instagram].filter(Boolean),
+  };
   return (
     <>
+      <JsonLd data={ld} />
       <Header />
       <main>
         {/* Hero */}

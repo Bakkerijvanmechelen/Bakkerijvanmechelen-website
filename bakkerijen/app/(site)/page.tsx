@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Parallax from "@/components/Parallax";
@@ -5,15 +6,45 @@ import Reveal from "@/components/Reveal";
 import Rich from "@/components/Rich";
 import Shops from "@/components/Shops";
 import Words from "@/components/Words";
+import JsonLd from "@/components/JsonLd";
 import { getContent } from "@/lib/cms";
 import { blockKey } from "@/lib/cms-schema";
-import { site } from "@/lib/site";
+import { site, SITE_URL } from "@/lib/site";
+import { getSiteShops } from "@/lib/shops";
 import type { Block } from "@/lib/sites/types";
 
 const bold = "font-bold text-ink";
 
+// De homepage is "/": zonder deze regel zou de canonical naar "/index" wijzen.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const abs = (path?: string) => (path ? new URL(path, SITE_URL).toString() : undefined);
+
 export default async function Home() {
-  const c = await getContent();
+  const [c, shops] = await Promise.all([getContent(), getSiteShops()]);
+  const hero = site.blocks.find((b) => b.type === "hero");
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": shops.flatMap((s, i) =>
+      s
+        ? [
+            {
+              "@type": "Bakery",
+              "@id": `${SITE_URL}/#bakkerij-${i + 1}`,
+              name: site.shops[i]?.label ?? site.name,
+              url: SITE_URL,
+              image: abs(hero?.type === "hero" ? hero.image : undefined),
+              logo: abs(site.logo?.src),
+              telephone: s.phone ?? undefined,
+              vatID: site.shops[i]?.vat,
+              address: { "@type": "PostalAddress", streetAddress: s.street, postalCode: s.postal_code, addressLocality: s.city, addressCountry: "BE" },
+              geo: s.lat != null && s.lng != null ? { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng } : undefined,
+              hasMap: s.google_url ?? undefined,
+            },
+          ]
+        : [],
+    ),
+  };
 
   // Blokken zonder foto die op elkaar volgen, komen naast elkaar te staan (zoals op de oorspronkelijke site).
   type Item = { b: Block; i: number };
@@ -30,6 +61,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={ld} />
       {groups.map((g) => {
         if (Array.isArray(g)) {
           return (

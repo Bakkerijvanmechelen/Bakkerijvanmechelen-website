@@ -5,7 +5,10 @@ import { telHref } from "@/lib/shop-types";
 import { getSiteShops } from "@/lib/shops";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: `Privacyverklaring | ${site.name}` };
+export const metadata: Metadata = {
+  title: `Privacyverklaring | ${site.name}`,
+  description: `Hoe ${site.name} omgaat met uw persoonsgegevens: welke gegevens we via de website verzamelen, waarom, en welke rechten u heeft.`,
+};
 
 export default async function Privacy() {
   const [shops, c] = await Promise.all([getSiteShops(), getContent()]);

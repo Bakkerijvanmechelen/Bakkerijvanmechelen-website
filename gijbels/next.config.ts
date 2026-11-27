@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
   },
   // Oude adressen van de Wix-site, zodat bladwijzers en zoekresultaten blijven werken.
   async redirects() {
-    return [{ source: "/kopie-van-home", destination: "/", permanent: true }];
+    return [
+      { source: "/kopie-van-home", destination: "/", permanent: true },
+      // "/" en "/index" zijn dezelfde pagina; zoekmachines mogen alleen "/" zien.
+      { source: "/index", destination: "/", permanent: true },
+    ];
   },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "jsxdsigtwanxykbmvdhc.supabase.co", pathname: "/storage/v1/object/public/**" }],

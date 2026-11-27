@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CountUp from "@/components/CountUp";
@@ -5,20 +6,46 @@ import CtaBand from "@/components/CtaBand";
 import Parallax from "@/components/Parallax";
 import Reveal from "@/components/Reveal";
 import Words from "@/components/Words";
+import JsonLd from "@/components/JsonLd";
 import Rich from "@/components/Rich";
 import { getContent, withCount } from "@/lib/cms";
 import { homeBlockCount, homeCardCount } from "@/lib/cms-schema";
-import { getShopCount } from "@/lib/shops";
+import { getShopCount, getStores } from "@/lib/shops";
+import { SITE_URL } from "@/lib/site-url";
+
+// De homepage is "/": zonder deze regel zou de canonical naar "/index" wijzen.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 const cardHref = ["/assortiment#broden", "/assortiment#klassiek", "/assortiment#patisserie", "/assortiment#patisserie"];
 
 export default async function Home() {
+  const stores = (await getStores()).filter((s) => s.kind === "eigen");
+  const org = `${SITE_URL}/#organisatie`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": org, name: "Bakkerij Gijbels", url: SITE_URL, logo: `${SITE_URL}/images/logo.jpg` },
+      ...stores.map((s) => ({
+        "@type": "Bakery",
+        "@id": `${SITE_URL}/winkels#${s.id}`,
+        name: s.name,
+        parentOrganization: { "@id": org },
+        url: `${SITE_URL}/winkels`,
+        image: `${SITE_URL}/images/hero-bakker.jpg`,
+        telephone: s.phone ?? undefined,
+        address: { "@type": "PostalAddress", streetAddress: s.street, postalCode: s.postal_code, addressLocality: s.city, addressCountry: "BE" },
+        geo: s.lat != null && s.lng != null ? { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng } : undefined,
+        hasMap: s.google_url ?? undefined,
+      })),
+    ],
+  };
   const [n, c] = await Promise.all([getShopCount(), getContent()]);
   const t = (key: string) => withCount(c[key], n);
 
   return (
     <>
+      <JsonLd data={ld} />
       <section className="relative flex min-h-[min(58vh,620px)] items-center overflow-hidden bg-blue-deep text-flour">
         <Parallax speed={0.3}>
           <Image src={c["home.hero.image"]} alt="" fill priority sizes="100vw" className="hero-zoom object-cover opacity-50 mix-blend-luminosity" />

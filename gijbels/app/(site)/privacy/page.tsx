@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Privacyverklaring | Bakkerij Gijbels" };
+export const metadata: Metadata = {
+  title: "Privacyverklaring | Bakkerij Gijbels",
+  description: "Hoe Bakkerij Gijbels omgaat met uw persoonsgegevens: welke gegevens we via de website verzamelen, waarom, en welke rechten u heeft.",
+};
 
 export default function Privacy() {
   return (

@@ -13,6 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   title: "Bakkerij Gijbels: uw bakker in Antwerpen",
   description: "Bakkerij Gijbels is een begrip in Antwerpen. Onze vestigingen brengen het vakmanschap van uw bakker tot vlakbij uw deur. Proef meer op onze website.",
+  openGraph: {
+    type: "website",
+    locale: "nl_BE",
+    siteName: "Bakkerij Gijbels",
+    title: "Bakkerij Gijbels: uw bakker in Antwerpen",
+    description: "Bakkerij Gijbels is een begrip in Antwerpen. Onze vestigingen brengen het vakmanschap van uw bakker tot vlakbij uw deur.",
+    images: ["/images/hero-bakker.jpg"],
+  },
   icons: { icon: "/images/logo.jpg" },
   // Niet vindbaar voor Google zolang de site niet live staat (zie next.config.ts).
   robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },

@@ -3,7 +3,10 @@ import LegalPage from "@/components/LegalPage";
 import { companyFrom, getContent } from "@/lib/cms";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Privacyverklaring | Bakkerij Van Mechelen" };
+export const metadata: Metadata = {
+  title: "Privacyverklaring | Bakkerij Van Mechelen",
+  description: "Hoe Bakkerij Van Mechelen omgaat met uw persoonsgegevens: welke gegevens we via de website verzamelen, waarom, en welke rechten u heeft.",
+};
 
 export default async function Privacy() {
   const company = companyFrom(await getContent());

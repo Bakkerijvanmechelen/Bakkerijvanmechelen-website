@@ -22,6 +22,14 @@ export const metadata: Metadata = {
   title: "Bakkerij Van Mechelen: vakmanschap & traditie",
   description:
     "Bakkerij Van Mechelen is een ambachtelijke bakkerij in Schoten die sinds 2003 pistolets, brood, patisserie en vlaaien bakt voor bakkerswinkels, evenementen en instellingen.",
+  openGraph: {
+    type: "website",
+    locale: "nl_BE",
+    siteName: "Bakkerij Van Mechelen",
+    title: "Bakkerij Van Mechelen: vakmanschap & traditie",
+    description: "Ambachtelijke bakkerij in Schoten sinds 2003: pistolets, brood, patisserie en vlaaien voor bakkerswinkels, evenementen en instellingen.",
+    images: ["/images/bakkerij-van-mechelen.jpg"],
+  },
   // Niet vindbaar voor Google zolang de site niet live staat (zie next.config.ts).
   robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
 };

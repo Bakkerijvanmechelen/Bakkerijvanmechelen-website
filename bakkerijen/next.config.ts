@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       ...(indexable ? [] : [{ source: "/:path*", headers: noindex }]),
     ];
   },
+  async redirects() {
+    // "/" en "/index" zijn dezelfde pagina; zoekmachines mogen alleen "/" zien.
+    return [{ source: "/index", destination: "/", permanent: true }];
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "jsxdsigtwanxykbmvdhc.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },

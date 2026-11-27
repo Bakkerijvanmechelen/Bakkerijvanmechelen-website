@@ -10,7 +10,7 @@ import { getHeadOffice } from "@/lib/shops";
 
 export const metadata: Metadata = {
   title: "Contact | Gijbels Bakkerij Antwerpen",
-  description: "Neem contact op met Bakkerij Gijbels in Antwerpen",
+  description: "Neem contact op met Bakkerij Gijbels in Antwerpen: stel uw vraag via het contactformulier of vind het adres en de openingsuren van ons hoofdkantoor.",
 };
 
 export default async function Contact() {
