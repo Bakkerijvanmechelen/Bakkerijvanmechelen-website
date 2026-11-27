@@ -16,7 +16,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // "/" en "/index" zijn dezelfde pagina; zoekmachines mogen alleen "/" zien.
-    return [{ source: "/index", destination: "/", permanent: true }];
+    return [
+      { source: "/index", destination: "/", permanent: true },
+      // Oude adressen van de vroegere Wix-sites (pagina's van één scherm): naar het juiste deel van de homepage.
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/over-ons", destination: "/", permanent: true },
+      { source: "/contact", destination: "/#winkels", permanent: true },
+      { source: "/openingsuren", destination: "/#winkels", permanent: true },
+    ];
   },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "jsxdsigtwanxykbmvdhc.supabase.co", pathname: "/storage/v1/object/public/**" }],

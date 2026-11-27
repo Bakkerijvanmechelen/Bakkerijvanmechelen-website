@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
       { source: "/kopie-van-home", destination: "/", permanent: true },
       // "/" en "/index" zijn dezelfde pagina; zoekmachines mogen alleen "/" zien.
       { source: "/index", destination: "/", permanent: true },
+      // Oude adressen van de vroegere site.
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/over-ons", destination: "/geschiedenis", permanent: true },
+      { source: "/openingsuren", destination: "/winkels", permanent: true },
     ];
   },
   images: {

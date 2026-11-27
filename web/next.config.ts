@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
     return [
       // "/" en "/index" zijn dezelfde pagina; zoekmachines mogen alleen "/" zien.
       { source: "/index", destination: "/", permanent: true },
+      // Gangbare adressen van de vroegere WordPress-site: naar het juiste deel van de homepage.
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/over-ons", destination: "/#over-ons", permanent: true },
+      { source: "/producten", destination: "/#producten", permanent: true },
+      { source: "/diensten", destination: "/#diensten", permanent: true },
       { source: "/category/:path*", destination: "/", permanent: true },
       { source: "/feed", destination: "/", permanent: true },
       { source: "/wp-content/uploads/:path*", destination: "/ZAS", permanent: true },
